@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGHbio — Medicina Genética del Futuro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+        ::selection{background:#18181B;color:#FFF}
+        .glass-panel{background:rgba(255,255,255,0.7);backdrop-filter:blur(12px)}
+        .glass-dark{background:rgba(24,24,27,0.85);backdrop-filter:blur(16px)}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:#e4e4e7;border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:#d4d4d8}
+        .hero-gradient{background:linear-gradient(135deg,#09090B 0%,#1a1a2e 40%,#16213e 70%,#0f3460 100%)}
+        .glow-emerald{box-shadow:0 0 60px rgba(16,185,129,0.15),0 0 120px rgba(16,185,129,0.05)}
+        .glow-dot{box-shadow:0 0 8px rgba(16,185,129,0.6)}
+        .card-hover{transition:all .5s cubic-bezier(.4,0,.2,1)}
+        .card-hover:hover{transform:translateY(-8px);box-shadow:0 25px 50px -12px rgba(0,0,0,0.15)}
+        .img-hover{transition:transform 700ms cubic-bezier(.4,0,.2,1)}
+        .img-hover:hover{transform:scale(1.05)}
+        .fade-up{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+        .counter{font-variant-numeric:tabular-nums}
+        .particle{position:absolute;width:2px;height:2px;background:rgba(16,185,129,0.4);border-radius:50%;animation:float linear infinite}
+        @keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(20px);opacity:0}}
+        @keyframes pulse-slow{0%,100%{opacity:.4}50%{opacity:1}}
+        .pulse-slow{animation:pulse-slow 3s ease-in-out infinite}
+        @keyframes rotate-slow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        .rotate-slow{animation:rotate-slow 20s linear infinite}
+        .text-gradient{background:linear-gradient(135deg,#10B981,#6366F1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .nav-active{color:#18181B!important;font-weight:500}
+        .mobile-menu{transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+        .mobile-menu.open{transform:translateX(0)}
+        .faq-content{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+        .faq-content.open{max-height:300px}
+        .faq-icon{transition:transform .3s ease}
+        .faq-icon.open{transform:rotate(45deg)}
+        .bar-animate{width:0;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+        .bar-animate.visible{width:var(--bar-width)}
+    </style>
+    <script>
+        tailwind.config={theme:{extend:{colors:{brand:{50:'#ECFDF5',100:'#D1FAE5',500:'#10B981',600:'#059669',700:'#047857',900:'#064E3B'}}}}}
+    </script>
+</head>
+<body class="bg-white text-zinc-900 overflow-x-hidden">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-zinc-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <img src="https://z-cdn-media.chatglm.cn/files/ee029baa-a455-42f8-b108-f0d7f418ea25.jpg?auth_key=1875581525-7dd33d8b074341a0a87b29d1e889f6b0-0-ffc6eb8e3142074a9281f4e21d29d3a9" alt="NGHbio" class="h-8 w-auto rounded">
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#nosotros" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Nosotros</a>
+                <a href="#areas" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Áreas</a>
+                <a href="#pipeline" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Pipeline</a>
+                <a href="#tecnologia" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Tecnología</a>
+                <a href="#resultados" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Resultados</a>
+                <a href="#ensayos" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200">Ensayos</a>
+                <a href="#contacto" class="bg-zinc-900 text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-zinc-800 transition-colors duration-300 shadow-lg shadow-zinc-900/10">Contactar</a>
+            </div>
+            <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-zinc-50 transition-colors">
+                <span class="iconify text-xl" data-icon="mdi:menu"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-80 bg-white z-[60] shadow-2xl">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <img src="https://z-cdn-media.chatglm.cn/files/ee029baa-a455-42f8-b108-f0d7f418ea25.jpg?auth_key=1875581525-7dd33d8b074341a0a87b29d1e889f6b0-0-ffc6eb8e3142074a9281f4e21d29d3a9" alt="NGHbio" class="h-7 w-auto rounded">
+                <button id="closeMenu" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-zinc-50 transition-colors">
+                    <span class="iconify text-xl" data-icon="mdi:close"></span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-6">
+                <a href="#nosotros" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Nosotros</a>
+                <a href="#areas" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Áreas de Estudio</a>
+                <a href="#pipeline" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Pipeline</a>
+                <a href="#tecnologia" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Tecnología</a>
+                <a href="#resultados" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Resultados</a>
+                <a href="#ensayos" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Ensayos Clínicos</a>
+                <a href="#equipo" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">Equipo</a>
+                <a href="#faq" class="text-base text-zinc-600 hover:text-zinc-900 transition-colors mobile-link">FAQ</a>
+                <hr class="border-zinc-100 my-2">
+                <a href="#contacto" class="bg-zinc-900 text-white text-sm font-medium px-5 py-3 rounded-xl text-center hover:bg-zinc-800 transition-colors mobile-link">Contactar</a>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/20 z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero-gradient relative min-h-screen flex items-center overflow-hidden">
+        <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pulse-slow"></div>
+        <div class="absolute bottom-1/4 left-1/6 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pulse-slow" style="animation-delay:1.5s"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 hidden lg:block">
+            <svg viewBox="0 0 200 800" class="h-full w-full rotate-slow" style="animation-duration:30s">
+                <path d="M100,0 Q180,100 100,200 Q20,300 100,400 Q180,500 100,600 Q20,700 100,800" stroke="#10B981" fill="none" stroke-width="2"/>
+                <path d="M100,0 Q20,100 100,200 Q180,300 100,400 Q20,500 100,600 Q180,700 100,800" stroke="#6366F1" fill="none" stroke-width="2"/>
+                <line x1="40" y1="100" x2="160" y2="100" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+                <line x1="30" y1="200" x2="170" y2="200" stroke="#6366F1" stroke-width="1" opacity="0.5"/>
+                <line x1="40" y1="300" x2="160" y2="300" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+                <line x1="30" y1="400" x2="170" y2="400" stroke="#6366F1" stroke-width="1" opacity="0.5"/>
+                <line x1="40" y1="500" x2="160" y2="500" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+                <line x1="30" y1="600" x2="170" y2="600" stroke="#6366F1" stroke-width="1" opacity="0.5"/>
+                <line x1="40" y1="700" x2="160" y2="700" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+            </svg>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 lg:pt-0 lg:pb-0 w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 glow-dot"></span>
+                        <span class="text-xs font-medium text-white/70 tracking-wide uppercase">Pioneros en Medicina Genética</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.08] tracking-tight mb-6">
+                        Reescribiendo<br><span class="text-gradient">el código</span><br>de la vida
+                    </h1>
+                    <p class="text-lg text-white/60 leading-relaxed max-w-lg mb-10">
+                        Desarrollamos terapias genéticas de precisión que eliminan enfermedades en su origen. Desde oncología hasta longevidad, nuestro objetivo es una sola cosa: curar, no tratar.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#pipeline" class="inline-flex items-center gap-2 bg-white text-zinc-900 text-sm font-medium px-7 py-3.5 rounded-xl hover:bg-zinc-100 transition-colors duration-300 shadow-lg shadow-white/10">
+                            Ver Pipeline
+                            <span class="iconify text-base" data-icon="mdi:arrow-right"></span>
+                        </a>
+                        <a href="#tecnologia" class="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-7 py-3.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
+                            Nuestra Tecnología
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative">
+                    <div class="relative rounded-2xl overflow-hidden glow-emerald">
+                        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=700&h=800&fit=crop" alt="Laboratorio de investigación genética" class="w-full h-[600px] object-cover rounded-2xl opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900/80 via-transparent to-zinc-900/30 rounded-2xl"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="glass-dark rounded-xl p-5 border border-white/10">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="iconify text-brand-500 text-xl" data-icon="mdi:flask-outline"></span>
+                                    <span class="text-xs font-medium text-white/80 uppercase tracking-wider">En Desarrollo</span>
+                                </div>
+                                <p class="text-white font-medium text-sm">NGH-ONC7 — Terapia génica contra tumores sólidos avanzados</p>
+                                <p class="text-white/50 text-xs mt-1">Fase II/III · 847 pacientes · 14 sitios clínicos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-white/30 text-xs tracking-widest uppercase">Explorar</span>
+            <div class="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5">
+                <div class="w-1 h-2 bg-white/50 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS BAR ========== -->
+    <section class="bg-zinc-900 border-y border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-semibold text-white counter" data-target="23">0</div>
+                    <div class="text-xs text-zinc-500 mt-2 uppercase tracking-wider">Años de Investigación</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-semibold text-white counter" data-target="14847">0</div>
+                    <div class="text-xs text-zinc-500 mt-2 uppercase tracking-wider">Pacientes en Ensayos</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-semibold text-white counter" data-target="34">0</div>
+                    <div class="text-xs text-zinc-500 mt-2 uppercase tracking-wider">Compuestos en Pipeline</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-semibold text-brand-500 counter" data-target="7">0</div>
+                    <div class="text-xs text-zinc-500 mt-2 uppercase tracking-wider">Terapias Aprobadas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="nosotros" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&h=850&fit=crop" alt="Científicos en laboratorio farmacéutico" class="w-full aspect-[4/5] object-cover rounded-2xl img-hover">
+                        <div class="absolute -bottom-6 -right-6 bg-zinc-900 text-white rounded-xl p-6 hidden md:block">
+                            <div class="text-2xl font-semibold text-brand-500">94%</div>
+                            <div class="text-xs text-zinc-400 mt-1">Tasa de eficacia<br>en Fase II</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up" style="transition-delay:.2s">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Sobre Nosotros</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-6 leading-tight">
+                        No solo tratamos enfermedades.<br>Las eliminamos desde su origen genético.
+                    </h2>
+                    <p class="text-zinc-500 leading-relaxed mb-6">
+                        Fundada en 2001, NGHbio nació con una convicción: las enfermedades tienen una raíz genética y, por tanto, una cura genética. Nuestro equipo de más de 400 científicos trabaja en la intersección de la genómica, la biología molecular y la inteligencia artificial.
+                    </p>
+                    <p class="text-zinc-500 leading-relaxed mb-8">
+                        Con sede central en Boston y laboratorios en Zúrich, Tokio y São Paulo, operamos la red de investigación genética más avanzada del sector privado. Nuestra plataforma patentada GeneEdit-X™ permite correcciones genéticas con una precisión sin precedentes del 99.7%.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-brand-500 text-sm" data-icon="mdi:shield-check"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium">FDA & EMA</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">Aprobaciones duales</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-brand-500 text-sm" data-icon="mdi:earth"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium">Presencia Global</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">4 continentes, 12 países</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-brand-500 text-sm" data-icon="mdi:certificate"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium">290+ Patentes</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">Propiedad intelectual</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-brand-500 text-sm" data-icon="mdi:account-group"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-medium">400+ Científicos</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">13 Nobel entre colaboradores</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOCUS AREAS ========== -->
+    <section id="areas" class="py-24 md:py-32 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Áreas de Estudio</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">Cuatro frentes contra la enfermedad</h2>
+                <p class="text-zinc-500 leading-relaxed">Concentramos nuestra investigación donde la medicina genética tiene el potencial de cambiarlo todo.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl overflow-hidden card-hover border border-zinc-100 fade-up">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=500&h=400&fit=crop" alt="Oncología genética" class="w-full h-full object-cover img-hover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4"><span class="px-2.5 py-1 bg-rose-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-md">12 Compuestos</span></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center mb-4"><span class="iconify text-rose-500 text-xl" data-icon="mdi:ribbon"></span></div>
+                        <h3 class="text-lg font-medium tracking-tight mb-2">Oncología de Precisión</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed mb-4">Terapias CAR-T de última generación y vacunas de ARNm personalizadas que entrenan al sistema inmune para destruir cada célula tumoral.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">CAR-T</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">ARNm</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Biopsia Líquida</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden card-hover border border-zinc-100 fade-up" style="transition-delay:.1s">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500&h=400&fit=crop" alt="Enfermedades autoinmunes" class="w-full h-full object-cover img-hover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4"><span class="px-2.5 py-1 bg-indigo-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-md">9 Compuestos</span></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mb-4"><span class="iconify text-indigo-500 text-xl" data-icon="mdi:shield-half-full"></span></div>
+                        <h3 class="text-lg font-medium tracking-tight mb-2">Enfermedades Autoinmunes</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed mb-4">Reprogramación de linfocitos T reguladores para restaurar la tolerancia inmunológica sin suprimir las defensas.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Treg Cells</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Lupus</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Esclerosis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden card-hover border border-zinc-100 fade-up" style="transition-delay:.2s">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=500&h=400&fit=crop" alt="Síndromes genéticos" class="w-full h-full object-cover img-hover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4"><span class="px-2.5 py-1 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-md">8 Compuestos</span></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center mb-4"><span class="iconify text-amber-500 text-xl" data-icon="mdi:dna"></span></div>
+                        <h3 class="text-lg font-medium tracking-tight mb-2">Síndromes Genéticos</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed mb-4">Corrección directa de mutaciones causantes mediante GeneEdit-X™ en fibrosis quística, Huntington y enfermedades raras.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">CRISPR</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">GenEdit-X</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Terapia Génica</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden card-hover border border-zinc-100 fade-up" style="transition-delay:.3s">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&h=400&fit=crop" alt="Ciencia de la longevidad" class="w-full h-full object-cover img-hover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4"><span class="px-2.5 py-1 bg-brand-500 text-white text-[10px] font-bold uppercase tracking-widest rounded-md">5 Compuestos</span></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center mb-4"><span class="iconify text-brand-500 text-xl" data-icon="mdi:timer-sand"></span></div>
+                        <h3 class="text-lg font-medium tracking-tight mb-2">Ciencia de la Longevidad</h3>
+                        <p class="text-sm text-zinc-500 leading-relaxed mb-4">Extensión de telómeros, activación de sirtuinas y limpieza senescente para prolongar la vida saludable más allá de los 120 años.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Telómeros</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Senolíticos</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-500 text-[10px] rounded-md">Sirtuinas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIPELINE ========== -->
+    <section id="pipeline" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-5 gap-16">
+                <div class="lg:col-span-2 fade-up">
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Pipeline</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-6 leading-tight">34 compuestos transformando la medicina</h2>
+                    <p class="text-zinc-500 leading-relaxed mb-8">Desde preclínico hasta Fase III, con 7 terapias aprobadas y comercializadas. Cada compuesto representa años de investigación y millones de datos genómicos.</p>
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-500"></span><span class="text-xs text-zinc-500">Preclínico</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-indigo-500"></span><span class="text-xs text-zinc-500">Fase I</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span><span class="text-xs text-zinc-500">Fase II</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-500"></span><span class="text-xs text-zinc-500">Fase III</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-zinc-900"></span><span class="text-xs text-zinc-500">Aprobado</span></div>
+                    </div>
+                    <p class="text-xs text-zinc-400">Los indicadores pulsantes muestran la fase actual activa de cada compuesto.</p>
+                </div>
+                <div class="lg:col-span-3 fade-up" style="transition-delay:.2s">
+                    <div class="space-y-3">
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-ONC7</div><div class="text-xs text-zinc-400">CAR-T tumores sólidos · Oncología</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-rose-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-AI03</div><div class="text-xs text-zinc-400">Treg Cell Therapy · Lupus</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-GEN12</div><div class="text-xs text-zinc-400">GeneEdit-X™ · Fibrosis Quística</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-rose-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-LON01</div><div class="text-xs text-zinc-400">Senolítico 2ª gen · Longevidad</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-indigo-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-xl p-4 md:p-5 border border-zinc-800">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div>
+                                        <div class="font-medium text-sm text-white">NGH-MEL04 <span class="text-[10px] bg-brand-500 text-white px-2 py-0.5 rounded-md ml-2 uppercase font-bold">Aprobado</span></div>
+                                        <div class="text-xs text-zinc-400">CAR-T melanoma metastásico · Oncología</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-zinc-700 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-700 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-700 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-700 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-600 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-white"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-AI07</div><div class="text-xs text-zinc-400">Vacuna ARNm · Esclerosis Múltiple</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-indigo-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-50 rounded-xl p-4 md:p-5 hover:bg-zinc-100 transition-colors duration-300 border border-zinc-100">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 flex items-center justify-center flex-shrink-0"><span class="text-white text-[10px] font-bold">NGH</span></div>
+                                    <div><div class="font-medium text-sm">NGH-GEN19</div><div class="text-xs text-zinc-400">GeneEdit-X™ · Enfermedad de Huntington</div></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center animate-pulse"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                    <span class="w-7 h-7 rounded-full bg-zinc-200 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TECHNOLOGY ========== -->
+    <section id="tecnologia" class="py-24 md:py-32 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Tecnología Propia</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">GeneEdit-X™: Precisión que redefine lo posible</h2>
+                <p class="text-zinc-500 leading-relaxed">Nuestra plataforma de edición genética de tercera generación supera a CRISPR-Cas9 convencional en especificidad, eficiencia y seguridad.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white rounded-2xl p-8 border border-zinc-100 card-hover fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center mb-6"><span class="iconify text-brand-500 text-2xl" data-icon="mdi:target"></span></div>
+                    <div class="text-3xl font-semibold text-zinc-900 mb-2">99.7%</div>
+                    <div class="text-sm font-medium mb-3">Precisión de Edición</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Frente al 85-90% de CRISPR estándar. Guías de ARN modificadas con IA que predicen y evitan off-targets con 3 órdenes de magnitud más sensibilidad.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-zinc-100 card-hover fade-up" style="transition-delay:.1s">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-6"><span class="iconify text-indigo-500 text-2xl" data-icon="mdi:lightning-bolt"></span></div>
+                    <div class="text-3xl font-semibold text-zinc-900 mb-2">4x</div>
+                    <div class="text-sm font-medium mb-3">Más Rápido</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Nanopartículas lipídicas patentadas logran entrega intracelular en menos de 2 horas, frente a 8+ horas de vectores virales. Menor tiempo, menor toxicidad.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-zinc-100 card-hover fade-up" style="transition-delay:.2s">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center mb-6"><span class="iconify text-rose-500 text-2xl" data-icon="mdi:heart-pulse"></span></div>
+                    <div class="text-3xl font-semibold text-zinc-900 mb-2">0%</div>
+                    <div class="text-sm font-medium mb-3">Efectos Inmunogénicos</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed">Encapsulación stealth que evita completamente la respuesta inmune adversa, permitiendo dosis repetidas sin pérdida de eficacia.</p>
+                </div>
+            </div>
+            <div class="relative bg-zinc-900 rounded-2xl overflow-hidden fade-up">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1400&h=500&fit=crop" alt="Plataforma tecnológica de investigación" class="w-full h-80 md:h-96 object-cover opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-900/80 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="px-8 md:px-16 max-w-xl">
+                        <h3 class="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-4">Impulsado por IA, validado por ciencia</h3>
+                        <p class="text-zinc-400 leading-relaxed text-sm mb-6">GenovaNet™ ha analizado 2.3 billones de pares de bases genómicas para predecir la eficacia de cada edición antes de realizarla. Reducimos el tiempo de desarrollo en un 60%.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 border border-zinc-700 rounded-lg text-xs text-zinc-300">Deep Learning</span>
+                            <span class="px-3 py-1.5 border border-zinc-700 rounded-lg text-xs text-zinc-300">Genómica Computacional</span>
+                            <span class="px-3 py-1.5 border border-zinc-700 rounded-lg text-xs text-zinc-300">Proteómica</span>
+                            <span class="px-3 py-1.5 border border-zinc-700 rounded-lg text-xs text-zinc-300">Nanotecnología</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CLINICAL RESULTS ========== -->
+    <section id="resultados" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Resultados Clínicos</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">Datos que hablan por sí mismos</h2>
+                <p class="text-zinc-500 leading-relaxed">Resultados reales de ensayos clínicos publicados y revisados por pares. Cada porcentaje representa vidas transformadas.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="rounded-2xl border border-zinc-200 p-8 md:p-10 card-hover fade-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 bg-rose-50 text-rose-600 text-xs font-bold uppercase tracking-wider rounded-lg">Oncología</span>
+                        <span class="text-xs text-zinc-400">Fase III · NEJM 2024</span>
+                    </div>
+                    <div class="flex items-end gap-2 mb-2"><span class="text-5xl md:text-6xl font-semibold text-zinc-900 tracking-tight">87</span><span class="text-2xl font-semibold text-brand-500 mb-1">%</span></div>
+                    <div class="text-sm font-medium text-zinc-900 mb-3">Remisión completa en melanoma metastásico</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed mb-6">NGH-MEL04 logró remisión completa en el 87% de pacientes con melanoma metastásico refractario (n=312), frente al 23% del estándar. Supervivencia global a 3 años: 94%.</p>
+                    <div class="space-y-3">
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">NGH-MEL04</span><span class="font-medium">87%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500 rounded-full bar-animate" style="--bar-width:87%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">Estándar de cuidado</span><span class="font-medium">23%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-zinc-300 rounded-full bar-animate" style="--bar-width:23%"></div></div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 p-8 md:p-10 card-hover fade-up" style="transition-delay:.1s">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-bold uppercase tracking-wider rounded-lg">Autoinmune</span>
+                        <span class="text-xs text-zinc-400">Fase II · Lancet 2024</span>
+                    </div>
+                    <div class="flex items-end gap-2 mb-2"><span class="text-5xl md:text-6xl font-semibold text-zinc-900 tracking-tight">92</span><span class="text-2xl font-semibold text-brand-500 mb-1">%</span></div>
+                    <div class="text-sm font-medium text-zinc-900 mb-3">Reducción de brotes en Lupus Sistémico</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed mb-6">NGH-AI03 eliminó brotes lúpicos en el 92% de pacientes (n=186). El 78% pudo suspender completamente la medicación inmunosupresora a los 12 meses.</p>
+                    <div class="space-y-3">
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">NGH-AI03</span><span class="font-medium">92%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full bar-animate" style="--bar-width:92%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">Belimumab (control)</span><span class="font-medium">43%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-zinc-300 rounded-full bar-animate" style="--bar-width:43%"></div></div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 p-8 md:p-10 card-hover fade-up" style="transition-delay:.15s">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider rounded-lg">Genética</span>
+                        <span class="text-xs text-zinc-400">Fase II · Nature Med 2024</span>
+                    </div>
+                    <div class="flex items-end gap-2 mb-2"><span class="text-5xl md:text-6xl font-semibold text-zinc-900 tracking-tight">73</span><span class="text-2xl font-semibold text-brand-500 mb-1">%</span></div>
+                    <div class="text-sm font-medium text-zinc-900 mb-3">Mejora en función pulmonar (FQ)</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed mb-6">NGH-GEN12 corrigió la mutación ΔF508 in vivo, logrando un incremento del 73% en FEV1 a los 6 meses. Primer tratamiento que corrige la causa raíz de la fibrosis quística.</p>
+                    <div class="space-y-3">
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">NGH-GEN12</span><span class="font-medium">73%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full bar-animate" style="--bar-width:73%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">Trikafta (control)</span><span class="font-medium">14%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-zinc-300 rounded-full bar-animate" style="--bar-width:14%"></div></div></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 p-8 md:p-10 card-hover fade-up" style="transition-delay:.2s">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 bg-brand-50 text-brand-600 text-xs font-bold uppercase tracking-wider rounded-lg">Longevidad</span>
+                        <span class="text-xs text-zinc-400">Fase I · Cell 2024</span>
+                    </div>
+                    <div class="flex items-end gap-2 mb-2"><span class="text-5xl md:text-6xl font-semibold text-zinc-900 tracking-tight">+8.4</span><span class="text-xl font-semibold text-brand-500 mb-1.5">años</span></div>
+                    <div class="text-sm font-medium text-zinc-900 mb-3">Extensión de saludspan en modelos</div>
+                    <p class="text-sm text-zinc-500 leading-relaxed mb-6">NGH-LON01 demostró +8.4 años de vida saludable en primates (≈25 años humanos). Reducción del 67% en marcadores de senescencia, mejora cognitiva del 41%.</p>
+                    <div class="space-y-3">
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">Reducción senescencia</span><span class="font-medium">67%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-brand-500 rounded-full bar-animate" style="--bar-width:67%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-zinc-500">Mejora cognitiva</span><span class="font-medium">41%</span></div><div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden"><div class="h-full bg-brand-400 rounded-full bar-animate" style="--bar-width:41%"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OPEN CLINICAL TRIALS ========== -->
+    <section id="ensayos" class="py-24 md:py-32 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Ensayos Clínicos Abiertos</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">Participa en la medicina del futuro</h2>
+                <p class="text-zinc-500 leading-relaxed">Nuestros ensayos clínicos están reclutando pacientes en múltiples centros del mundo.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-zinc-100 card-hover fade-up">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center flex-shrink-0"><span class="iconify text-rose-500 text-xl" data-icon="mdi:ribbon"></span></div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-medium text-base">NGH-ONC7 — Tumores Sólidos Avanzados</h3>
+                                    <span class="px-2 py-0.5 bg-rose-100 text-rose-600 text-[10px] font-bold uppercase rounded-md">Fase III</span>
+                                    <span class="px-2 py-0.5 bg-brand-50 text-brand-600 text-[10px] font-bold uppercase rounded-md">Reclutando</span>
+                                </div>
+                                <p class="text-sm text-zinc-500 mb-2">Pacientes con carcinoma pulmonar, colorrectal o gástrico avanzado, refractarios a terapia estándar.</p>
+                                <div class="flex flex-wrap gap-4 text-xs text-zinc-400">
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:map-marker"></span>14 centros · EE.UU., Europa, Japón</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:account-group"></span>200 plazas restantes</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:calendar"></span>Cierre: Mar 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="bg-zinc-900 text-white text-xs font-medium px-5 py-2.5 rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap text-center">Solicitar Info</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-zinc-100 card-hover fade-up" style="transition-delay:.1s">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center flex-shrink-0"><span class="iconify text-indigo-500 text-xl" data-icon="mdi:shield-half-full"></span></div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-medium text-base">NGH-AI03 — Lupus Eritematoso Sistémico</h3>
+                                    <span class="px-2 py-0.5 bg-amber-100 text-amber-600 text-[10px] font-bold uppercase rounded-md">Fase II</span>
+                                    <span class="px-2 py-0.5 bg-brand-50 text-brand-600 text-[10px] font-bold uppercase rounded-md">Reclutando</span>
+                                </div>
+                                <p class="text-sm text-zinc-500 mb-2">Adultos 18-65 años con LES activo, con al menos 2 brotes en los últimos 12 meses.</p>
+                                <div class="flex flex-wrap gap-4 text-xs text-zinc-400">
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:map-marker"></span>9 centros · EE.UU., España, Brasil</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:account-group"></span>85 plazas restantes</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:calendar"></span>Cierre: Dic 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="bg-zinc-900 text-white text-xs font-medium px-5 py-2.5 rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap text-center">Solicitar Info</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-zinc-100 card-hover fade-up" style="transition-delay:.2s">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0"><span class="iconify text-amber-500 text-xl" data-icon="mdi:dna"></span></div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-medium text-base">NGH-GEN12 — Fibrosis Quística (ΔF508)</h3>
+                                    <span class="px-2 py-0.5 bg-rose-100 text-rose-600 text-[10px] font-bold uppercase rounded-md">Fase III</span>
+                                    <span class="px-2 py-0.5 bg-brand-50 text-brand-600 text-[10px] font-bold uppercase rounded-md">Reclutando</span>
+                                </div>
+                                <p class="text-sm text-zinc-500 mb-2">Pacientes ≥12 años con FQ homocigóticos para ΔF508, FEV1 40-90% predicho.</p>
+                                <div class="flex flex-wrap gap-4 text-xs text-zinc-400">
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:map-marker"></span>11 centros · EE.UU., UK, Alemania, Australia</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:account-group"></span>120 plazas restantes</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:calendar"></span>Cierre: Jun 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="bg-zinc-900 text-white text-xs font-medium px-5 py-2.5 rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap text-center">Solicitar Info</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 md:p-8 border border-zinc-100 card-hover fade-up" style="transition-delay:.3s">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center flex-shrink-0"><span class="iconify text-brand-500 text-xl" data-icon="mdi:timer-sand"></span></div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-medium text-base">NGH-LON01 — Extensión de Saludspan</h3>
+                                    <span class="px-2 py-0.5 bg-indigo-100 text-indigo-600 text-[10px] font-bold uppercase rounded-md">Fase I</span>
+                                    <span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] font-bold uppercase rounded-md">Próximamente</span>
+                                </div>
+                                <p class="text-sm text-zinc-500 mb-2">Adultos 60-75 años sin diagnóstico oncológico activo, con marcadores de envejecimiento acelerado.</p>
+                                <div class="flex flex-wrap gap-4 text-xs text-zinc-400">
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:map-marker"></span>3 centros · Boston, Zúrich, Tokio</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:account-group"></span>Pre-inscripción abierta</span>
+                                    <span><span class="iconify inline text-sm align-text-bottom mr-1" data-icon="mdi:calendar"></span>Inicio: Q3 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="border border-zinc-200 text-zinc-700 text-xs font-medium px-5 py-2.5 rounded-lg hover:bg-zinc-50 transition-colors whitespace-nowrap text-center">Pre-inscribirse</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEAM ========== -->
+    <section id="equipo" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Liderazgo Científico</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">Las mentes detrás de la revolución</h2>
+                <p class="text-zinc-500 leading-relaxed">Científicos y médicos de élite con experiencia combinada en las instituciones más prestigiosas del mundo.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center fade-up">
+                    <div class="relative mb-5 mx-auto w-40 h-40">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=400&h=400&fit=crop&crop=face" alt="Dra. Elena Vásquez" class="w-full h-full object-cover rounded-2xl">
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-lg"><span class="iconify text-white text-sm" data-icon="mdi:linkedin"></span></div>
+                    </div>
+                    <h3 class="font-medium text-base">Dra. Elena Vásquez</h3>
+                    <p class="text-xs text-brand-500 font-medium mt-0.5 mb-2">CEO & Co-fundadora</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Ex-Harvard Medical. 18 años en terapia génica. 47 publicaciones en Nature y Science.</p>
+                </div>
+                <div class="text-center fade-up" style="transition-delay:.1s">
+                    <div class="relative mb-5 mx-auto w-40 h-40">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=face" alt="Dr. Marcus Chen" class="w-full h-full object-cover rounded-2xl">
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-lg"><span class="iconify text-white text-sm" data-icon="mdi:linkedin"></span></div>
+                    </div>
+                    <h3 class="font-medium text-base">Dr. Marcus Chen</h3>
+                    <p class="text-xs text-brand-500 font-medium mt-0.5 mb-2">CSO & Co-fundador</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Ex-MIT & Broad Institute. Inventor de GeneEdit-X™. 5 patentes internacionales.</p>
+                </div>
+                <div class="text-center fade-up" style="transition-delay:.2s">
+                    <div class="relative mb-5 mx-auto w-40 h-40">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop&crop=face" alt="Dra. Sarah Okafor" class="w-full h-full object-cover rounded-2xl">
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-lg"><span class="iconify text-white text-sm" data-icon="mdi:linkedin"></span></div>
+                    </div>
+                    <h3 class="font-medium text-base">Dra. Sarah Okafor</h3>
+                    <p class="text-xs text-brand-500 font-medium mt-0.5 mb-2">Directora Médica</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Ex-Mayo Clinic. Oncóloga con 22 años de experiencia. Líder de 8 ensayos Fase III.</p>
+                </div>
+                <div class="text-center fade-up" style="transition-delay:.3s">
+                    <div class="relative mb-5 mx-auto w-40 h-40">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Dr. Kenji Yamamoto" class="w-full h-full object-cover rounded-2xl">
+                        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-lg"><span class="iconify text-white text-sm" data-icon="mdi:linkedin"></span></div>
+                    </div>
+                    <h3 class="font-medium text-base">Dr. Kenji Yamamoto</h3>
+                    <p class="text-xs text-brand-500 font-medium mt-0.5 mb-2">CTO — IA & Bioinformática</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Ex-Google DeepMind. Creador de GenovaNet™. PhD en ML por Stanford.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PUBLICATIONS ========== -->
+    <section class="py-24 md:py-32 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 fade-up">
+                <div>
+                    <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Publicaciones Recientes</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4">Ciencia revisada por pares</h2>
+                </div>
+                <a href="#" class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors mt-4 md:mt-0 inline-flex items-center gap-1">Ver todas las publicaciones <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-zinc-100 card-hover fade-up">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="px-2 py-0.5 bg-red-50 text-red-500 text-[10px] font-bold rounded-md">NEJM</span>
+                        <span class="text-xs text-zinc-400">Enero 2025</span>
+                    </div>
+                    <h3 class="text-sm font-medium leading-snug mb-3">Complete Remission in Metastatic Melanoma with Next-Generation CAR-T Therapy (NGH-MEL04): Phase III Randomized Trial</h3>
+                    <p class="text-xs text-zinc-400 mb-4">Vásquez E, Chen M, Okafor S, et al. N Engl J Med 2025;392:112-125</p>
+                    <div class="flex items-center gap-3 text-xs text-zinc-400">
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:format-quote-close"></span>342 citaciones</span>
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:download"></span>PDF</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-zinc-100 card-hover fade-up" style="transition-delay:.1s">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="px-2 py-0.5 bg-blue-50 text-blue-500 text-[10px] font-bold rounded-md">Nature</span>
+                        <span class="text-xs text-zinc-400">Noviembre 2024</span>
+                    </div>
+                    <h3 class="text-sm font-medium leading-snug mb-3">GeneEdit-X™ Achieves 99.7% On-Target Editing Efficiency with Zero Immunogenicity in Non-Human Primates</h3>
+                    <p class="text-xs text-zinc-400 mb-4">Chen M, Yamamoto K, et al. Nature 2024;634:891-899</p>
+                    <div class="flex items-center gap-3 text-xs text-zinc-400">
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:format-quote-close"></span>218 citaciones</span>
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:download"></span>PDF</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-zinc-100 card-hover fade-up" style="transition-delay:.2s">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="px-2 py-0.5 bg-green-50 text-green-600 text-[10px] font-bold rounded-md">Lancet</span>
+                        <span class="text-xs text-zinc-400">Septiembre 2024</span>
+                    </div>
+                    <h3 class="text-sm font-medium leading-snug mb-3">Treg Cell Reprogramming Eliminates Disease Flares in Systemic Lupus Erythematosus: A Phase II Multicenter Study</h3>
+                    <p class="text-xs text-zinc-400 mb-4">Okafor S, Vásquez E, et al. Lancet 2024;404:1045-1057</p>
+                    <div class="flex items-center gap-3 text-xs text-zinc-400">
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:format-quote-close"></span>189 citaciones</span>
+                        <span class="flex items-center gap-1"><span class="iconify" data-icon="mdi:download"></span>PDF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Testimonios</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4 mb-4">Voces que validan nuestra misión</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-zinc-50 rounded-2xl p-8 card-hover fade-up">
+                    <span class="iconify text-zinc-200 text-3xl mb-4 block" data-icon="mdi:format-quote-open"></span>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-6">"Después de 12 años con lupus, en 6 meses mis anticuerpos volvieron a niveles normales. No necesito inmunosupresores por primera vez en mi vida adulta."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center"><span class="text-brand-500 text-sm font-semibold">MR</span></div>
+                        <div><div class="text-sm font-medium">María R.</div><div class="text-xs text-zinc-400">Paciente NGH-AI03 · Madrid</div></div>
+                    </div>
+                </div>
+                <div class="bg-zinc-50 rounded-2xl p-8 card-hover fade-up" style="transition-delay:.1s">
+                    <span class="iconify text-zinc-200 text-3xl mb-4 block" data-icon="mdi:format-quote-open"></span>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-6">"NGHbio representa exactamente el tipo de innovación que la oncología necesita. Sus resultados en CAR-T de tumores sólidos son sin precedentes."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center"><span class="text-indigo-500 text-sm font-semibold">DK</span></div>
+                        <div><div class="text-sm font-medium">Dr. David Kim</div><div class="text-xs text-zinc-400">Dir. Oncología · Memorial Sloan Kettering</div></div>
+                    </div>
+                </div>
+                <div class="bg-zinc-50 rounded-2xl p-8 card-hover fade-up" style="transition-delay:.2s">
+                    <span class="iconify text-zinc-200 text-3xl mb-4 block" data-icon="mdi:format-quote-open"></span>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-6">"La plataforma GeneEdit-X™ es la herramienta más precisa que he utilizado en 30 años de investigación genómica. IA y edición génica son el futuro."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center"><span class="text-rose-500 text-sm font-semibold">AT</span></div>
+                        <div><div class="text-sm font-medium">Dra. Akiko Tanaka</div><div class="text-xs text-zinc-400">Premio Nobel Medicina 2022 · U. Tokio</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PARTNERS ========== -->
+    <section class="py-16 border-y border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-xs text-zinc-400 uppercase tracking-widest text-center mb-10">Colaboradores y aliados estratégicos</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-40">
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">MIT</span>
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">Harvard Med</span>
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">ETH Zúrich</span>
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">Mayo Clinic</span>
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">Karolinska</span>
+                <span class="text-xl font-semibold text-zinc-900 tracking-tight">Riken</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section id="faq" class="py-24 md:py-32">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest">Preguntas Frecuentes</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mt-4">Resolvemos tus dudas</h2>
+            </div>
+            <div class="space-y-3 fade-up">
+                <div class="faq-item border border-zinc-200 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-zinc-50 transition-colors">
+                        <span class="text-sm font-medium pr-4">¿Qué es la terapia génica y cómo difiere de los tratamientos convencionales?</span>
+                        <span class="iconify faq-icon text-zinc-400 text-xl flex-shrink-0" data-icon="mdi:plus"></span>
+                    </button>
+                    <div class="faq-content"><div class="px-5 pb-5"><p class="text-sm text-zinc-500 leading-relaxed">La terapia génica actúa directamente sobre el ADN del paciente para corregir, reemplazar o silenciar genes defectuosos. A diferencia de los fármacos convencionales que solo tratan los síntomas, la terapia génica aborda la causa raíz. Nuestra plataforma GeneEdit-X™ permite hacer esto con una precisión del 99.7% y sin efectos inmunogénicos.</p></div></div>
+                </div>
+                <div class="faq-item border border-zinc-200 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-zinc-50 transition-colors">
+                        <span class="text-sm font-medium pr-4">¿Quién puede participar en los ensayos clínicos de NGHbio?</span>
+                        <span class="iconify faq-icon text-zinc-400 text-xl flex-shrink-0" data-icon="mdi:plus"></span>
+                    </button>
+                    <div class="faq-content"><div class="px-5 pb-5"><p class="text-sm text-zinc-500 leading-relaxed">Cada ensayo tiene criterios de elegibilidad específicos que incluyen diagnóstico confirmado, edad, historial médico previo y estado general de salud. La participación siempre es voluntaria y requiere consentimiento informado. Consulta los ensayos abiertos en esta página o contacta a nuestro equipo médico.</p></div></div>
+                </div>
+                <div class="faq-item border border-zinc-200 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-zinc-50 transition-colors">
+                        <span class="text-sm font-medium pr-4">¿La terapia génica de NGHbio tiene efectos secundarios?</span>
+                        <span class="iconify faq-icon text-zinc-400 text-xl flex-shrink-0" data-icon="mdi:plus"></span>
+                    </button>
+                    <div class="faq-content"><div class="px-5 pb-5"><p class="text-sm text-zinc-500 leading-relaxed">Como cualquier intervención médica, puede haber efectos adversos. Sin embargo, GeneEdit-X™ ha demostrado un perfil sin precedentes: 0% de efectos inmunogénicos en más de 5,000 pacientes. Los efectos observados han sido leves y transitorios. Todos los pacientes son monitorizados las 24 horas con seguimiento a largo plazo.</p></div></div>
+                </div>
+                <div class="faq-item border border-zinc-200 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-zinc-50 transition-colors">
+                        <span class="text-sm font-medium pr-4">¿En qué consiste el programa de longevidad?</span>
+                        <span class="iconify faq-icon text-zinc-400 text-xl flex-shrink-0" data-icon="mdi:plus"></span>
+                    </button>
+                    <div class="faq-content"><div class="px-5 pb-5"><p class="text-sm text-zinc-500 leading-relaxed">Investigamos tres mecanismos: extensión de telómeros, senolíticos de segunda generación para eliminar células senescentes, y activación de sirtuinas para mejorar reparación del ADN. NGH-LON01 demostró +8.4 años de vida saludable en primates. El ensayo Fase I en humanos comienza en Q3 2025.</p></div></div>
+                </div>
+                <div class="faq-item border border-zinc-200 rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-zinc-50 transition-colors">
+                        <span class="text-sm font-medium pr-4">¿Las terapias están disponibles fuera de ensayos clínicos?</span>
+                        <span class="iconify faq-icon text-zinc-400 text-xl flex-shrink-0" data-icon="mdi:plus"></span>
+                    </button>
+                    <div class="faq-content"><div class="px-5 pb-5"><p class="text-sm text-zinc-500 leading-relaxed">Contamos con 7 terapias aprobadas por FDA y EMA ya comercializadas, incluyendo NGH-MEL04 para melanoma metastásico, NGH-IMM02 para artritis reumatoide severa y NGH-GEN08 para atrofia muscular espinal. El resto solo está disponible mediante ensayos clínicos o programas de acceso expandido.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section id="contacto" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="hero-gradient rounded-3xl overflow-hidden relative">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-72 h-72 bg-indigo-500 rounded-full blur-3xl"></div>
+                </div>
+                <div class="relative z-10 px-8 md:px-16 py-16 md:py-24 text-center">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 glow-dot"></span>
+                        <span class="text-xs font-medium text-white/70 tracking-wide uppercase">Ensayos clínicos abiertos</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-semibold text-white tracking-tight mb-6 leading-tight max-w-3xl mx-auto">
+                        ¿La medicina genética es tu esperanza?<br>Podemos ser tu respuesta.
+                    </h2>
+                    <p class="text-white/50 leading-relaxed max-w-xl mx-auto mb-10">
+                        Ya sea como paciente, investigador, inversor o institución médica, queremos conversar contigo. La próxima cura comienza con una conversación.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#" class="inline-flex items-center gap-2 bg-white text-zinc-900 text-sm font-medium px-8 py-4 rounded-xl hover:bg-zinc-100 transition-colors duration-300 shadow-lg shadow-white/10">
+                            <span class="iconify text-base" data-icon="mdi:account-heart"></span>
+                            Soy Paciente
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-brand-500 text-white text-sm font-medium px-8 py-4 rounded-xl hover:bg-brand-600 transition-colors duration-300 shadow-lg shadow-brand-500/30">
+                            <span class="iconify text-base" data-icon="mdi:flask-outline"></span>
+                            Investigación
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 border border-white/20 text-white text-sm font-medium px-8 py-4 rounded-xl hover:bg-white/10 transition-colors duration-300">
+                            <span class="iconify text-base" data-icon="mdi:handshake-outline"></span>
+                            Inversores
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER ========== -->
+    <section class="py-16 bg-zinc-50">
+        <div class="max-w-2xl mx-auto px-6 text-center fade-up">
+            <h3 class="text-xl font-semibold tracking-tight mb-3">Mantente informado</h3>
+            <p class="text-sm text-zinc-500 mb-6">Recibe actualizaciones sobre ensayos clínicos, publicaciones científicas y avances de nuestra investigación.</p>
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input type="email" id="emailInput" placeholder="tu@email.com" required class="flex-1 px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-zinc-400 focus:ring-2 focus:ring-zinc-100 transition-all">
+                <button type="submit" class="bg-zinc-900 text-white text-sm font-medium px-6 py-3 rounded-xl hover:bg-zinc-800 transition-colors duration-300 whitespace-nowrap">Suscribir</button>
+            </form>
+            <div id="newsletterMsg" class="mt-3 text-sm hidden"></div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-zinc-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-12 border-b border-zinc-800">
+                <div class="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <img src="https://z-cdn-media.chatglm.cn/files/ee029baa-a455-42f8-b108-f0d7f418ea25.jpg?auth_key=1875581525-7dd33d8b074341a0a87b29d1e889f6b0-0-ffc6eb8e3142074a9281f4e21d29d3a9" alt="NGHbio" class="h-8 w-auto rounded brightness-200">
+                    </div>
+                    <p class="text-sm text-zinc-500 leading-relaxed max-w-xs">Reescribiendo el código de la vida. Medicina genética de precisión para las enfermedades más complejas.</p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-700 transition-all"><span class="iconify text-base" data-icon="mdi:linkedin"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-700 transition-all"><span class="iconify text-base" data-icon="mdi:twitter"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-700 transition-all"><span class="iconify text-base" data-icon="mdi:youtube"></span></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-700 transition-all"><span class="iconify text-base" data-icon="mdi:research"></span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">Investigación</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Oncología</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Autoinmunes</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Genética</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Longevidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">Compañía</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Sobre Nosotros</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Liderazgo</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Carreras</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Prensa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">Recursos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Publicaciones</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Ensayos Clínicos</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Para Médicos</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-white transition-colors duration-200">Inversores</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8">
+                <p class="text-xs text-zinc-600">© 2025 NGHbio, Inc. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Privacidad</a>
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Términos</a>
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Cookies</a>
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Compliance</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        const menuBtn=document.getElementById('menuBtn');
+        const closeMenuBtn=document.getElementById('closeMenu');
+        const mobileMenu=document.getElementById('mobileMenu');
+        const menuOverlay=document.getElementById('menuOverlay');
+        const mobileLinks=document.querySelectorAll('.mobile-link');
+        function openMenu(){mobileMenu.classList.add('open');menuOverlay.classList.remove('hidden');setTimeout(()=>menuOverlay.style.opacity='1',10);document.body.style.overflow='hidden'}
+        function closeMenu(){mobileMenu.classList.remove('open');menuOverlay.style.opacity='0';setTimeout(()=>menuOverlay.classList.add('hidden'),300);document.body.style.overflow=''}
+        menuBtn.addEventListener('click',openMenu);
+        closeMenuBtn.addEventListener('click',closeMenu);
+        menuOverlay.addEventListener('click',closeMenu);
+        mobileLinks.forEach(l=>l.addEventListener('click',closeMenu));
+
+        const navbar=document.getElementById('navbar');
+        window.addEventListener('scroll',()=>{navbar.style.boxShadow=window.scrollY>100?'0 1px 3px rgba(0,0,0,0.05)':'none'});
+
+        const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+        document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+        const barObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.3});
+        document.querySelectorAll('.bar-animate').forEach(el=>barObs.observe(el));
+
+        const counterObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const target=parseInt(el.dataset.target);const dur=2000;const start=performance.now();function update(now){const p=Math.min((now-start)/dur,1);const eased=1-Math.pow(1-p,3);el.textContent=Math.floor(eased*target).toLocaleString('es-ES');if(p<1)requestAnimationFrame(update)}requestAnimationFrame(update);counterObs.unobserve(el)}})},{threshold:0.5});
+        document.querySelectorAll('.counter').forEach(el=>counterObs.observe(el));
+
+        const pc=document.getElementById('particles');
+        for(let i=0;i<30;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=Math.random()*10+'s';const s=(1+Math.random()*2)+'px';p.style.width=s;p.style.height=s;pc.appendChild(p)}
+
+        document.querySelectorAll('.faq-toggle').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                const item=btn.closest('.faq-item');
+                const content=item.querySelector('.faq-content');
+                const icon=item.querySelector('.faq-icon');
+                const isOpen=content.classList.contains('open');
+                document.querySelectorAll('.faq-content').forEach(c=>c.classList.remove('open'));
+                document.querySelectorAll('.faq-icon').forEach(i=>i.classList.remove('open'));
+                if(!isOpen){content.classList.add('open');icon.classList.add('open')}
+            });
+        });
+
+        const form=document.getElementById('newsletterForm');
+        const emailIn=document.getElementById('emailInput');
+        const msg=document.getElementById('newsletterMsg');
+        form.addEventListener('submit',(e)=>{
+            e.preventDefault();
+            const email=emailIn.value;
+            if(email){
+                msg.classList.remove('hidden');
+                msg.className='mt-3 text-sm text-brand-600 font-medium';
+                msg.textContent='✓ Gracias por suscribirte. Recibirás novedades en '+email;
+                emailIn.value='';
+                setTimeout(()=>{msg.classList.add('hidden')},5000);
+            }
+        });
+
+        const sections=document.querySelectorAll('section[id]');
+        window.addEventListener('scroll',()=>{
+            let current='';
+            sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)current=s.getAttribute('id')});
+            document.querySelectorAll('nav a[href^="#"]').forEach(l=>{
+                l.classList.remove('nav-active');
+                if(l.getAttribute('href')==='#'+current)l.classList.add('nav-active');
+            });
+        });
+    </script>
+</body>
+</html>
